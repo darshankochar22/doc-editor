@@ -1,24 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Distributed Document Editor
+
+A real-time collaborative document editor built with Next.js and Socket.IO, featuring vector clocks for conflict detection in distributed systems.
+
+## Architecture
+
+This project consists of two separate servers:
+
+1. **Next.js Frontend Server** (Port 3000) - The React application
+2. **Socket.IO Server** (Port 3001) - Real-time WebSocket server for collaboration
 
 ## Getting Started
 
-First, run the development server:
+### Option 1: Run Both Servers Together (Recommended for Development)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev:all
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This starts both servers concurrently in a single terminal.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Option 2: Run Servers Separately
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You can run each server in its own terminal window:
+
+**Terminal 1 - Next.js Frontend:**
+```bash
+npm run dev:next
+# or
+npm run dev
+```
+
+**Terminal 2 - Socket.IO Server:**
+```bash
+npm run dev:socket
+# or
+npm run server
+# or
+npm run socket
+```
+
+### Server Ports
+
+- **Frontend**: http://localhost:3000
+- **Socket.IO**: http://localhost:3001
+
+### If Port 3001 is Already in Use
+
+If you get an error that port 3001 is already in use, you can:
+
+1. Find the process using the port:
+   ```bash
+   lsof -ti:3001
+   ```
+
+2. Kill the process:
+   ```bash
+   kill -9 $(lsof -ti:3001)
+   ```
+
+Or use a different port by setting the environment variable:
+```bash
+SOCKET_PORT=3002 npm run dev:socket
+```
 
 ## Learn More
 
